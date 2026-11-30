@@ -1,9 +1,11 @@
 package com.inspirecamp7.myspringbootproject4.controller;
 
 import com.inspirecamp7.myspringbootproject4.entity.UserEntity;
+import com.inspirecamp7.myspringbootproject4.exception.BusinessException;
 import com.inspirecamp7.myspringbootproject4.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -40,6 +42,11 @@ public class UserRestController {
     public UserEntity getUserById(@PathVariable Long id) {
         //Long 인 이유. 우리는 편의상 String이지만 알아서 Long타입으로 숫자로 자동변환해 인식함
         Optional<UserEntity> optionalUser = userRepository.findById(id);
+        //옵셔널 유저가 있으면 그걸, 없으면 다른걸 표시함
+        // X extends Throwable
+        UserEntity user = optionalUser.orElseThrow(
+                () -> new BusinessException("유저를 찾을 수 없습니다.", HttpStatus.NOT_FOUND));
+        return user;
     }
 
 }
