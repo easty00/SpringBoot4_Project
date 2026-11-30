@@ -6,6 +6,7 @@ import com.inspirecamp7.myspringbootproject4.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -53,4 +54,31 @@ public class UserRestController {
         //        .orElseThrow(() -> new BusinessException("유저를 찾을 수 없습니다.", HttpStatus.NOT_FOUND));
     }
 
+    @GetMapping("/{email}/")
+    public UserEntity getUserByEmail(@PathVariable String email){
+        return userRepository.findByEmail(email)
+                .orElseThrow(() -> new BusinessException("유저를 찾을 수 없습니다", HttpStatus.NOT_FOUND));
+    }
+
+    //수정
+    @PatchMapping("/{email}/")
+    public UserEntity updateUser(@PathVariable String email,@RequestBody UserEntity userDetail){
+        UserEntity userByEmail = userRepository.findByEmail(email)
+                .orElseThrow(() -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
+        //setter method 호출
+        userByEmail.setName(userDetail.getName());
+        return userRepository.save(userByEmail);
+    }
+
+    //삭제
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteUser(@PathVariable Long id) {
+        UserEntity user = userRepository.findById(id)
+                .orElseThrow(() -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
+        userRepository.delete(user);
+        //userRepository.deleteById(Id);
+
+        //return ResponseEntity.ok(user);
+        return ResponseEntity.ok("Id = " + id + " User가 삭제 되었습니다.");
+    }
 }
