@@ -47,6 +47,10 @@ public class UserRestController {
         UserEntity user = optionalUser.orElseThrow(
                 () -> new BusinessException("유저를 찾을 수 없습니다.", HttpStatus.NOT_FOUND));
         return user;
+
+        // 이런방법도 있음
+        //return userRepository.findById(id)
+        //        .orElseThrow(() -> new BusinessException("유저를 찾을 수 없습니다.", HttpStatus.NOT_FOUND));
     }
 
 }
