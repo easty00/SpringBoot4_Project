@@ -10,6 +10,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+import java.util.stream.Stream;
+
 @Service
 @Transactional(readOnly = true)
 @RequiredArgsConstructor
@@ -47,7 +50,21 @@ public class StudentService {
     }
     //StudentNumber(학번)으로 1명의 학생 조회
     public StudentDTO.Response getStudentByStudentNumber(String studentNumber) {
-        Student student = studentRepository.findByStudentNumber(studentNumber).orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "Student", "student number", studentNumber));
+        Student student = studentRepository.findByStudentNumber(studentNumber)
+                .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND,
+                "Student", "student number", studentNumber));
         return StudentDTO.Response.fromEntity(student);
+    }
+    //Student 목록조회
+    public List<StudentDTO.Response> getAllStudents() {
+        //단계별로 타입 받아볼 예정
+        //List<Student> => Stream<Student> => Stream<StudentDTO.Response> => List<StudentDTO.Response>
+        List<Student> studentList = studentRepository.findAll();
+        Stream<Student> studentStream = studentList.stream();
+        //Stream map(Function) 이라는 메서드가 있음.
+        //Stream map(Function) Function의 R apply (T t) T -> R
+        Stream<StudentDTO.Response> dtoResponseStream =
+                studentStream.map(entity -> StudentDTO.Response.fromEntity(entity));
+
     }
 }
