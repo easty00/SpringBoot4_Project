@@ -55,8 +55,8 @@ public class StudentService {
                 "Student", "student number", studentNumber));
         return StudentDTO.Response.fromEntity(student);
     }
-    //Student 목록조회
-    public List<StudentDTO.Response> getAllStudents() {
+    //Student 목록조회(이해를돕기위한 긴 설명)
+    public List<StudentDTO.Response> getAllStudentsVer1() {
         //단계별로 타입 받아볼 예정
         //List<Student> => Stream<Student> => Stream<StudentDTO.Response> => List<StudentDTO.Response>
         List<Student> studentList = studentRepository.findAll();
@@ -65,6 +65,19 @@ public class StudentService {
         //Stream map(Function) Function의 R apply (T t) T -> R
         Stream<StudentDTO.Response> dtoResponseStream =
                 studentStream.map(entity -> StudentDTO.Response.fromEntity(entity));
+        List<StudentDTO.Response> dtoResponseList = dtoResponseStream.toList();
+        return dtoResponseList;
+    }
 
+    public List<StudentDTO.Response> getAllStudents() {
+        // 1단계 List<Student>
+        return studentRepository.findAll()
+                // 2단계 Stream<Student>
+                .stream()
+                // 3단계 Stream<StudentDTO.Response>
+                //.map(studentEntity -> StudentDTO.Response.fromEntity(studentEntity))
+                .map(StudentDTO.Response::fromEntity)
+                // 4단계 List<StudentDTO.Response>
+                .toList();
     }
 }
