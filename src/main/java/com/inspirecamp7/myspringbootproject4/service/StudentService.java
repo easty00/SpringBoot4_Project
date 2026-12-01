@@ -99,6 +99,7 @@ public class StudentService {
         }
 
         // Update student basic info
+        // Setter Method를 호출하면 Dirty Checking을 해서 Update SQL이 실행됨 -> 굳이 세이브가 필요없어짐
         student.setName(request.getName());
         student.setStudentNumber(request.getStudentNumber());
 
@@ -108,5 +109,13 @@ public class StudentService {
         return StudentDTO.Response.fromEntity(student);
     }
 
+    @Transactional
+    public void deleteStudent(Long id) {
+        if (!studentRepository.existsById(id)) {
+            throw new BusinessException(ErrorCode.RESOURCE_NOT_FOUND,
+                    "Student", "id", id);
+        }
+        studentRepository.deleteById(id);
+    }
 
 }

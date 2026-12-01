@@ -39,5 +39,23 @@ public class StudentController {
         List<StudentDTO.Response> students = studentService.getAllStudents();
         return ResponseEntity.ok(students);
     }
+    
+    // 수정
+    @PutMapping("/{id}")
+    public ResponseEntity<StudentDTO.Response> updateStudent(
+            @PathVariable Long id,
+            @Valid @RequestBody StudentDTO.Request request) {
+        StudentDTO.Response updatedStudent = studentService.updateStudent(id, request);
+        return ResponseEntity.ok(updatedStudent);
+    }
+    
+    //삭제
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteStudent(@PathVariable Long id) {
+        studentService.deleteStudent(id);
+        //noContent = 204 : 정상입력되었으나 돌아올 데이터가 없는 경우.
+        return ResponseEntity.noContent().build();
+    }
+
 
 }
