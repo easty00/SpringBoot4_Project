@@ -1,13 +1,12 @@
 package com.inspirecamp7.myspringbootproject4.controller.dto;
 
 import com.inspirecamp7.myspringbootproject4.entity.Student;
-import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.apache.logging.log4j.core.config.plugins.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotBlank;
 
 public class StudentDTO {
 
@@ -20,7 +19,7 @@ public class StudentDTO {
     public static class Request {
 
         @NotBlank(message = "학생 이름 입력이 필요합니다")
-        @Size(max = 30, message = "학생 이름은 100자를 넘을 수 없습니다.")
+        @Size(max = 30, message = "학생 이름은 30자를 넘을 수 없습니다.")
         private String name;
 
         @NotBlank(message = "학번 입력이 필요합니다.")
