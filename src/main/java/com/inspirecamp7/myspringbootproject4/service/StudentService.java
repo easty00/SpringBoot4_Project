@@ -25,10 +25,14 @@ public class StudentService {
             throw new BusinessException("이미 존재하는 학번입니다.", HttpStatus.CONFLICT);
         }
         //Request DTO => Entity로 변환
-        Student.builder()
+        Student student = Student.builder()
                 .name(request.getName())
                 .studentNumber(request.getStudentNumber())
                 .build();
+        Student savedStudent = studentRepository.save(student);
+        //Entity => Response DTO로 변환
+        //저장하는 학생을 DTO로 변환하여 집어넣음
+        return StudentDTO.Response.fromEntity(savedStudent);
 
     }
 }
