@@ -74,6 +74,7 @@ public class DefaultExceptionAdvice {
 
         log.error(ex.getMessage(), ex);
 
+        //MethodArgumentNotValidException이 BindingResult 를 제공한다.
         Map<String, String> errors = new HashMap<>();
         ex.getBindingResult()
                 .getAllErrors()
@@ -98,9 +99,13 @@ public class DefaultExceptionAdvice {
     @Setter
     @AllArgsConstructor
     public static class ValidationErrorResponse {
+        //status code
         private int status;
+        //제목에 해당하는 오류 메시지
         private String message;
+        //발생시간
         private LocalDateTime timestamp;
+        //Map<필드명,개별필드의 오류메시지>
         private Map<String, String> errors;
     }
 }

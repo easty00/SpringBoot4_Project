@@ -19,8 +19,8 @@ public class StudentDTO {
     @Builder
     public static class Request {
 
-        @NotEmpty(message = "학생 이름 입력이 필요합니다")
-        @Size(max = 100, message = "학생 이름은 100자를 넘을 수 없습니다.")
+        @NotBlank(message = "학생 이름 입력이 필요합니다")
+        @Size(max = 30, message = "학생 이름은 100자를 넘을 수 없습니다.")
         private String name;
 
         @NotBlank(message = "학번 입력이 필요합니다.")
