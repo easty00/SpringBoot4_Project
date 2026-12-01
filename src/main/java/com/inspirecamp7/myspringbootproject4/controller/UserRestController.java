@@ -45,13 +45,17 @@ public class UserRestController {
         Optional<UserEntity> optionalUser = userRepository.findById(id);
         //옵셔널 유저가 있으면 그걸, 없으면 다른걸 표시함
         // X extends Throwable
-        UserEntity user = optionalUser.orElseThrow(
-                () -> new BusinessException("유저를 찾을 수 없습니다.", HttpStatus.NOT_FOUND));
+        UserEntity user = getUserEntity(optionalUser);
         return user;
 
         // 이런방법도 있음
         //return userRepository.findById(id)
         //        .orElseThrow(() -> new BusinessException("유저를 찾을 수 없습니다.", HttpStatus.NOT_FOUND));
+    }
+
+    private static UserEntity getUserEntity(Optional<UserEntity> optionalUser) {
+        return optionalUser.orElseThrow(
+                () -> new BusinessException("유저를 찾을 수 없습니다.", HttpStatus.NOT_FOUND));
     }
 
     @GetMapping("/{email}/")
@@ -63,8 +67,7 @@ public class UserRestController {
     //수정
     @PatchMapping("/{email}/")
     public UserEntity updateUser(@PathVariable String email,@RequestBody UserEntity userDetail){
-        UserEntity userByEmail = userRepository.findByEmail(email)
-                .orElseThrow(() -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
+        UserEntity userByEmail = getUserEntity(userRepository.findByEmail(email));
         //setter method 호출
         userByEmail.setName(userDetail.getName());
         return userRepository.save(userByEmail);
@@ -73,8 +76,7 @@ public class UserRestController {
     //삭제
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteUser(@PathVariable Long id) {
-        UserEntity user = userRepository.findById(id)
-                .orElseThrow(() -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
+        UserEntity user = getUserEntity(userRepository.findById(id));
         userRepository.delete(user);
         //userRepository.deleteById(Id);
 
