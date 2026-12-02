@@ -35,7 +35,8 @@ public class UserController {
     public String showSignUpForm(@ModelAttribute("userForm") UserEntity user) {
         return "add-user";
     }
-
+    
+    //사용자 등록 처리하기
     @PostMapping("/users/adduser")
     public String signUpUser(
             @Valid @ModelAttribute("userForm") UserEntity user,
@@ -56,8 +57,23 @@ public class UserController {
 
         UserEntity user = userRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Invalid user Id:" + id));
+        //DB정보 포함한 UserEntity를 update-user페이지에 "userForm" 라는 이름으로 공유함
         model.addAttribute("userForm", user);
         return "update-user";
+    }
+    
+    //사용자 수정 처리하기
+    @PostMapping("/user/update/{id}")
+    public String updateUser(
+            @PathVariable Long id,
+            @Valid @ModelAttribute("userForm") UserEntity user,
+            BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            user.setId(id);
+            return "update-user";
+        }
+        userRepository.save(user);
+        return "redirect:/index";
     }
 
     @GetMapping("/thymeleaf")
