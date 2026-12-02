@@ -20,7 +20,8 @@ public class UserController {
     @GetMapping("/users/index")
     public ModelAndView userList() {
         List<UserEntity> userEntityList = userRepository.findAll();
-        return new ModelAndView();
+        //ModelAndView(String viewName, String modelName, Object modelObject)
+        return new ModelAndView("index","users",userEntityList);
     }
 
     @GetMapping("/thymeleaf")
