@@ -1,14 +1,28 @@
 
 package com.inspirecamp7.myspringbootproject4.controller;
 
+import com.inspirecamp7.myspringbootproject4.entity.UserEntity;
+import com.inspirecamp7.myspringbootproject4.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.servlet.ModelAndView;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Controller
 public class UserController {
+    @Autowired
+    private UserRepository userRepository;
+
+    @GetMapping("/users/index")
+    public ModelAndView userList() {
+        List<UserEntity> userEntityList = userRepository.findAll();
+        return new ModelAndView();
+    }
+
     @GetMapping("/thymeleaf")
     public String leaf(Model model) {
         model.addAttribute("name", "스프링");
