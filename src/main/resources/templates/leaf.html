@@ -8,5 +8,7 @@
 <h1 th:text="${name}">SpringBoot</h1>
 <h1>Hello, <span th:text="${name}">Hello, SpringBoot</span></h1>
 <h1>Hello, [[${name}]]</h1>
+<p>[[${today}]]</p>
+<p th:text="#{#temporals.format(today,'yyyy-MM-dd hh:mm E a')}"></p>
 </body>
 </html>
