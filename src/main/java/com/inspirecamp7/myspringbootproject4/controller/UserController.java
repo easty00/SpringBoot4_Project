@@ -73,7 +73,7 @@ public class UserController {
             return "update-user";
         }
         userRepository.save(user);
-        return "redirect:/index";
+        return "redirect:/users/index";
     }
 
     @GetMapping("/thymeleaf")
