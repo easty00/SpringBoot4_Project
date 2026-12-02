@@ -3,7 +3,7 @@
 <meta charset="UTF-8">
 <body>
 <h2>User Form</h2>
-<form action="#" th:action="@{/users/adduser}" th:object="${userEntity}" method="post">
+<form action="#" th:action="@{/users/adduser}" th:object="${userForm}" method="post">
     <label for="name">Name</label>
     <!--th:field => id="name", name="name" value="" -->
     <input type="text" th:field="*{name}" id="name">
