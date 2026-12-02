@@ -17,11 +17,18 @@ public class UserController {
     @Autowired
     private UserRepository userRepository;
 
+    //사용자 목록
     @GetMapping("/users/index")
     public ModelAndView userList() {
         List<UserEntity> userEntityList = userRepository.findAll();
         //ModelAndView(String viewName, String modelName, Object modelObject)
         return new ModelAndView("index","users",userEntityList);
+    }
+
+    //사용자 등록 Form 로딩
+    @GetMapping("/users/signup")
+    public String showSignUpForm(UserEntity user) {
+        return "add-user";
     }
 
     @GetMapping("/thymeleaf")
