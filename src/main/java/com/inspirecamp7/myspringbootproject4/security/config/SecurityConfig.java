@@ -47,7 +47,7 @@ public class SecurityConfig {
         return http.csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> {
                                                   // 인증 필요 없이 접근 가능
-                    auth.requestMatchers("/api/users/welcome").permitAll()
+                    auth.requestMatchers("/api/users/welcome","/api/userinfos/new").permitAll()
                                                     // 인증 없이 접근 불가
                             .requestMatchers("/api/users/**").authenticated();
                 })

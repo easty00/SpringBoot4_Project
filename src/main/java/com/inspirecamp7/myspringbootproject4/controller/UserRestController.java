@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -32,6 +33,7 @@ public class UserRestController {
 
     // 유저 목록 조회
     @GetMapping
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public List<UserEntity> getUsers() {
 //        List<UserEntity> userEntityList = userRepository.findAll();
 //        return userEntityList;
@@ -40,6 +42,7 @@ public class UserRestController {
     
     //Id(PK)로 User 목록 조회
     @GetMapping ("/{id}") //id가 들어오게 할것임. 동적변수라는 말을 중괄호로 표현
+    @PreAuthorize("hasAuthority('ROLE_USER')")
     public UserEntity getUserById(@PathVariable Long id) {
         //Long 인 이유. 우리는 편의상 String이지만 알아서 Long타입으로 숫자로 자동변환해 인식함
         Optional<UserEntity> optionalUser = userRepository.findById(id);
