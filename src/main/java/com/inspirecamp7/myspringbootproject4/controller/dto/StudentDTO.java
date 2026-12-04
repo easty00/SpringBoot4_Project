@@ -2,19 +2,18 @@ package com.inspirecamp7.myspringbootproject4.controller.dto;
 
 import com.inspirecamp7.myspringbootproject4.entity.Student;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import jakarta.validation.constraints.NotBlank;
 
 import java.time.LocalDate;
 
 public class StudentDTO {
-
-    //요청(Request)데이터를 저장하는 Static Inner클래스
-
+    //요청(Request)데이터를 저장하는 Static Inner 클래스
     @Data
     @NoArgsConstructor
     @AllArgsConstructor
@@ -32,20 +31,43 @@ public class StudentDTO {
         private StudentDetailDTO detailRequest;
     }//StudentDTO.Request
 
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class StudentDetailDTO {
+
+        private String address;
+
+        @NotBlank(message = "Phone number is required")
+        @Size(max = 20, message = "Phone number cannot exceed 20 characters")
+        private String phoneNumber;
+
+        @Email
+        @Size(max = 100, message = "Email cannot exceed 100 characters")
+        private String email;
+
+        private LocalDate dateOfBirth;
+    } //StudentDetailDTO
+
+    //응답(Response)데이터를 저장하는 Static Inner 클래스
 //    @Data
 //    @NoArgsConstructor
 //    @AllArgsConstructor
 //    @Builder
-//    public static class Request {
-//
-//        @NotBlank(message = "학생 이름 입력이 필요합니다")
-//        @Size(max = 30, message = "학생 이름은 30자를 넘을 수 없습니다.")
+//    public static class Response {
+//        private Long id;
 //        private String name;
-//
-//        @NotBlank(message = "학번 입력이 필요합니다.")
-//        @Size(max = 20, message = "학번은 20자를 넘을 수 없습니다.")
 //        private String studentNumber;
-//    }    //StudentDTO Request
+//
+//        public static Response fromEntity(Student student) {
+//            return Response.builder() //StudentDTO.ResponseBuilder
+//                    .id(student.getId())
+//                    .name(student.getName())
+//                    .studentNumber(student.getStudentNumber())
+//                    .build(); //StudentDTO.Response
+//        }
+//    }//StudentDTO.Response
 
     @Data
     @NoArgsConstructor
@@ -75,7 +97,7 @@ public class StudentDTO {
                     .detail(detailResponse)
                     .build();
         }
-    }
+    }//StudentDTO.Response
 
     @Data
     @NoArgsConstructor
