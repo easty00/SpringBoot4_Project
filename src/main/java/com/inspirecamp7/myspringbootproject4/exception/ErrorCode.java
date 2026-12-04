@@ -20,6 +20,12 @@ public enum ErrorCode {
     EMAIL_DUPLICATE("Student detail already exists with email: %s", HttpStatus.CONFLICT),
     PHONE_NUMBER_DUPLICATE("Student detail already exists with phone number: %s", HttpStatus.CONFLICT),
 
+    // Department specific errors - 학과 관련 특수한 경우
+    DEPARTMENT_CODE_DUPLICATE("Department already exists with code: %s", HttpStatus.CONFLICT),
+    DEPARTMENT_NAME_DUPLICATE("Department already exists with name: %s", HttpStatus.CONFLICT),
+    DEPARTMENT_HAS_STUDENTS("Cannot delete department with id: %s. It has %s students",
+            HttpStatus.CONFLICT),
+
     // Book specific errors - 도서 관련 특수한 경우
     ISBN_DUPLICATE("Book already exists with ISBN: %s", HttpStatus.CONFLICT);
 
