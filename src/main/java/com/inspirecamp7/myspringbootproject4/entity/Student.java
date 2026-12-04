@@ -28,4 +28,10 @@ public class Student {
             mappedBy = "student",
             cascade = CascadeType.ALL)
     private StudentDetail studentDetail;
+
+    //N:1 Student와 Department 관계에서 N쪽에 해당하는 Student가 FK를 가진다. (Owner임)
+    //FK에 해당하는 필드 선언.(이전 1:1 관계에서의 StudentDetail이 했던것)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "")
+    private Department department;
 }
