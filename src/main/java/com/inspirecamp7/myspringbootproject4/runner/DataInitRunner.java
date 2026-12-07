@@ -19,7 +19,7 @@ import java.util.List;
 @Order(1)
 @RequiredArgsConstructor
 @Slf4j
-@Profile("test") // 데이터 충돌이 있으므로 전체 주석화 대신 프로파일로 데이터 사용처 분리.
+@Profile("prod") // 데이터 충돌이 있으므로 전체 주석화 대신 프로파일로 데이터 사용처 분리.
 public class DataInitRunner implements CommandLineRunner {
 
     private final StudentRepository studentRepository;

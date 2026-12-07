@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
+import org.springframework.test.context.ActiveProfiles;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -16,6 +17,7 @@ import java.util.Optional;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @DataJpaTest
+@ActiveProfiles("test")
 class DepartmentRepositoryTest {
 
     @Autowired
@@ -44,7 +46,7 @@ class DepartmentRepositoryTest {
         Student student = Student.builder()
                 .name(name)
                 .studentNumber(studentNumber)
-                // student 에 department 저장
+                //Student에 Deppartment 저장
                 .department(department)
                 .build();
 
@@ -53,12 +55,13 @@ class DepartmentRepositoryTest {
                 .phoneNumber(phoneNumber)
                 .email(email)
                 .dateOfBirth(dateOfBirth)
-                //studentdetail에 student 저장
+                //StudentDetail에 Student 저장
                 .student(student)
                 .build();
-        // student 에 studentdetail 저장
+
+        //Student 에 StudentDetail 저장
         student.setStudentDetail(detail);
-        //department에 student 저장
+        //Department에 Student 저장
         department.getStudents().add(student);
 
         return entityManager.persist(student);
@@ -104,7 +107,7 @@ class DepartmentRepositoryTest {
                 "서울시 강동구", "010-1111-2222", "hong@example.com", LocalDate.of(2004, 3, 15)
         );
         createStudentWithDetail(
-                "김영희", "20260002", cs,
+                "김영희", "20260002", math,
                 "서울시 송파구", "010-3333-4444", "kim@example.com", LocalDate.of(2004, 7, 20)
         );
 
@@ -129,8 +132,8 @@ class DepartmentRepositoryTest {
 
         // then
         assertThat(departments).hasSize(2);
-        assertThat(csStudentCount).isEqualTo(2L);
-        assertThat(mathStudentCount).isEqualTo(0L);
+        assertThat(csStudentCount).isEqualTo(1L);
+        assertThat(mathStudentCount).isEqualTo(1L);
     }
 
     @Test
@@ -200,7 +203,8 @@ class DepartmentRepositoryTest {
         Department found = result.get();
         assertThat(found.getStudents()).hasSize(2);
         assertThat(found.getStudents())
-                .extracting(Student::getName, s -> s.getStudentDetail().getPhoneNumber(), s -> s.getStudentDetail().getEmail())
+                .extracting(Student::getName, s -> s.getStudentDetail().getPhoneNumber(),
+                        s -> s.getStudentDetail().getEmail())
                 .containsExactlyInAnyOrder(
                         org.assertj.core.groups.Tuple.tuple("홍길동", "010-1111-2222", "hong@example.com"),
                         org.assertj.core.groups.Tuple.tuple("김영희", "010-3333-4444", "kim@example.com")
