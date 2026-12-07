@@ -50,7 +50,6 @@ public class StudentDTO {
         private String phoneNumber;
 
         //엔티티에서 NOT NULL, UNIQUE 이므로 필수이며 형식도 검증한다
-        @NotBlank(message = "Email is required")
         @Email(message = "Email format is invalid")
         @Size(max = 100, message = "Email cannot exceed 100 characters")
         private String email;
