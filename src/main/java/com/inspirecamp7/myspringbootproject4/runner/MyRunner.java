@@ -18,7 +18,7 @@ import org.slf4j.Logger;
 
 @Component
 @Order(2)
-@Profile("Prod")
+@Profile("prod")
 public class MyRunner implements ApplicationRunner {
     @Value("${myboot.name}")
     String myBootName;
