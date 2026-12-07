@@ -58,8 +58,8 @@ public class DepartmentDTO {
     @NoArgsConstructor
     @AllArgsConstructor
     @Builder
-    //studentCount 가 없을 때( 학생 응답 안에 포함될 때 ) 필드를 아예 내보내지 않는다
-    @JsonInclude(JsonInclude.Include.NON_NULL)
+//    //studentCount 가 없을 때( 학생 응답 안에 포함될 때 ) 필드를 아예 내보내지 않는다
+//    @JsonInclude(JsonInclude.Include.NON_NULL)
     public static class SimpleResponse {
         private Long id;
         private String name;
