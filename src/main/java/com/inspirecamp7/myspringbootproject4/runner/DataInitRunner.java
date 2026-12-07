@@ -1,6 +1,8 @@
 package com.inspirecamp7.myspringbootproject4.runner;
+import com.inspirecamp7.myspringbootproject4.entity.Department;
 import com.inspirecamp7.myspringbootproject4.entity.Student;
 import com.inspirecamp7.myspringbootproject4.entity.StudentDetail;
+import com.inspirecamp7.myspringbootproject4.repository.DepartmentRepository;
 import com.inspirecamp7.myspringbootproject4.repository.StudentRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,19 +21,61 @@ import java.util.List;
 public class DataInitRunner implements CommandLineRunner {
 
     private final StudentRepository studentRepository;
+    private final DepartmentRepository departmentRepository;
 
     @Override
     @Transactional
     public void run(String... args) throws Exception {
         log.info("Starting data initialization...");
 
+        // Check if data already exists
+        if (departmentRepository.count() > 0) {
+            log.info("Data already exists, skipping initialization");
+            return;
+        }
+
+        // Create departments
+        List<Department> departments = createDepartments();
+
         // Create students
-        createStudents();
+        createStudents(departments);
 
         log.info("Data initialization completed successfully");
+
     }
 
-    private void createStudents() {
+    private List<Department> createDepartments() {
+        log.info("Creating departments...");
+
+        Department computerScience = Department.builder()
+                .name("Computer Science")
+                .code("CS")
+                .build();
+
+        Department electricalEngineering = Department.builder()
+                .name("Electrical Engineering")
+                .code("EE")
+                .build();
+
+        Department mechanicalEngineering = Department.builder()
+                .name("Mechanical Engineering")
+                .code("ME")
+                .build();
+
+        Department businessAdministration = Department.builder()
+                .name("Business Administration")
+                .code("BA")
+                .build();
+
+        List<Department> departments = departmentRepository.saveAll(
+                List.of(computerScience, electricalEngineering, mechanicalEngineering, businessAdministration)
+        );
+
+        log.info("Created {} departments", departments.size());
+        return departments;
+    }
+
+    private void createStudents(List<Department> departments) {
         log.info("Creating students...");
 
 

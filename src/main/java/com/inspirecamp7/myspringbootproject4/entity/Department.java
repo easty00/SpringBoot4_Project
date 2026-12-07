@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "departments")
+@Table(name = "student_departments")
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -30,7 +30,6 @@ public class Department {
     //Department 입장에서 1:N
     @OneToMany(
             mappedBy = "department",
-            cascade = CascadeType.ALL,
             fetch = FetchType.LAZY
     )
 
