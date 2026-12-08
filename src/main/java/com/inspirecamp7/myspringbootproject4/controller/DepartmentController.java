@@ -58,6 +58,13 @@ public class DepartmentController {
         return ResponseEntity.ok(departmentService.getAllDepartmentsJoinPaged(pageable));
     }
 
+    //(C) 학과만 페이징 + batch -> limit 이 붙고, 학생은 IN 쿼리 한 번
+    @GetMapping("/demo/batch-paged")
+    public ResponseEntity<Page<DepartmentDTO.Response>> getDepartmentsBatchPaged(
+            @PageableDefault(size = 2, sort = "id", direction = Sort.Direction.ASC) Pageable pageable) {
+        return ResponseEntity.ok(departmentService.getAllDepartmentsBatchPaged(pageable));
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<DepartmentDTO.Response> getDepartmentById(@PathVariable Long id) {
         DepartmentDTO.Response department = departmentService.getDepartmentById(id);

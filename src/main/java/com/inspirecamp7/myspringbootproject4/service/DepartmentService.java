@@ -75,6 +75,10 @@ public class DepartmentService {
 
     //(C) 학과만 페이징 + students 는 batch 로딩 : limit 이 붙고, 학생은 IN 쿼리 한 번
     public Page<DepartmentDTO.Response> getAllDepartmentsBatchPaged(Pageable pageable) {
+//        Page<Department> departmentPage = departmentRepository.findAllPaged(pageable);
+//        Page<DepartmentDTO.Response> responsePage =
+//                departmentPage.map(department -> DepartmentDTO.Response.fromEntity(department));
+//        return responsePage;
         return departmentRepository.findAllPaged(pageable)
                 //fromEntity 안에서 department.getStudents() 에 처음 접근하는 순간
                 //이번 페이지 학과들의 학생을 한 번에 조회한다
