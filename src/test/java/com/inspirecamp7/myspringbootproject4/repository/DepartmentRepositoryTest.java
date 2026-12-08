@@ -164,28 +164,28 @@ class DepartmentRepositoryTest extends RepositoryTestFixture {
             assertThat(page.getTotalElements()).isEqualTo(3);  // countQuery 는 학과 수라서 맞다 → 페이지 정보와 내용이 어긋난다
         }
 
-//        @Test
-//        @DisplayName("(A) 해결 - findAllPaged + batch : DB 에서 페이징하고, 학생은 첫 접근 시 페이지 전체를 한 번에 로딩한다")
-//        void batchPaged() {
-//            Page<Department> page = departmentRepository.findAllPaged(PageRequest.of(0, 2, Sort.by("id")));
-//
-//            assertThat(page.getContent()).extracting(Department::getCode).containsExactly("CS", "EE");
-//            assertThat(page.getTotalElements()).isEqualTo(3);
-//
-//            Department csResult = page.getContent().get(0);
-//            Department eeResult = page.getContent().get(1);
-//
-//            // 조회 직후 : Fetch Join 을 하지 않았으므로 students 는 아직 로딩되지 않았다 ( 빈 껍데기 컬렉션 )
-//            assertThat(Hibernate.isInitialized(csResult.getStudents())).isFalse();
-//            assertThat(Hibernate.isInitialized(eeResult.getStudents())).isFalse();
-//
-//            // CS 의 학생에만 접근한다 → size() 를 호출하는 순간 IN 쿼리가 한 번 실행된다
-//            assertThat(csResult.getStudents()).hasSize(3);
-//
-//            // default_batch_fetch_size 덕분에 접근하지 않은 EE 의 학생까지 같은 쿼리로 함께 로딩되었다
-//            assertThat(Hibernate.isInitialized(eeResult.getStudents())).isTrue();
-//            assertThat(eeResult.getStudents()).hasSize(2);
-//        }
+        @Test
+        @DisplayName("(A) 해결 - findAllPaged + batch : DB 에서 페이징하고, 학생은 첫 접근 시 페이지 전체를 한 번에 로딩한다")
+        void batchPaged() {
+            Page<Department> page = departmentRepository.findAllPaged(PageRequest.of(0, 2, Sort.by("id")));
+
+            assertThat(page.getContent()).extracting(Department::getCode).containsExactly("CS", "EE");
+            assertThat(page.getTotalElements()).isEqualTo(3);
+
+            Department csResult = page.getContent().get(0);
+            Department eeResult = page.getContent().get(1);
+
+            // 조회 직후 : Fetch Join 을 하지 않았으므로 students 는 아직 로딩되지 않았다 ( 빈 껍데기 컬렉션 )
+            assertThat(Hibernate.isInitialized(csResult.getStudents())).isFalse();
+            assertThat(Hibernate.isInitialized(eeResult.getStudents())).isFalse();
+
+            // CS 의 학생에만 접근한다 → size() 를 호출하는 순간 IN 쿼리가 한 번 실행된다
+            assertThat(csResult.getStudents()).hasSize(3);
+
+            // default_batch_fetch_size 덕분에 접근하지 않은 EE 의 학생까지 같은 쿼리로 함께 로딩되었다
+            assertThat(Hibernate.isInitialized(eeResult.getStudents())).isTrue();
+            assertThat(eeResult.getStudents()).hasSize(2);
+        }
     }
 
     // =====================================================================
