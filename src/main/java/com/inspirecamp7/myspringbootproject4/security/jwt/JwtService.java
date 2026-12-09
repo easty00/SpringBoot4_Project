@@ -78,7 +78,7 @@ public class JwtService {
 
     public String generateToken(String userName) {
         Date expireDate = Date.from(Instant.now().plusSeconds(accessExpireSeconds));
-
+        // 발생시간, 만료시간 출력됨.
         return Jwts.builder()
                 .signWith(key, ALGORITHM)
                 .subject(userName)

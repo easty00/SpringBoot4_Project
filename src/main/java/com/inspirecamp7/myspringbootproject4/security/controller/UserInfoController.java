@@ -4,6 +4,7 @@ import com.inspirecamp7.myspringbootproject4.security.controller.dto.AuthRequest
 import com.inspirecamp7.myspringbootproject4.security.controller.dto.AuthResponse;
 import com.inspirecamp7.myspringbootproject4.security.controller.dto.SignUpRequest;
 import com.inspirecamp7.myspringbootproject4.security.controller.dto.UserInfoResponse;
+import com.inspirecamp7.myspringbootproject4.security.jwt.JwtService;
 import com.inspirecamp7.myspringbootproject4.security.models.UserInfo;
 import com.inspirecamp7.myspringbootproject4.security.models.UserInfoRepository;
 import com.inspirecamp7.myspringbootproject4.security.models.UserInfoUserDetails;
@@ -29,7 +30,7 @@ public class UserInfoController {
     private final UserInfoRepository repository;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
-    //private final JwtService jwtService;
+    private final JwtService jwtService;
 
     @GetMapping("/welcome")
     public String welcome() {
@@ -72,8 +73,9 @@ public class UserInfoController {
 
         //인증에 성공하면 principal 에 UserInfoUserDetails 가 들어 있다
         UserInfoUserDetails userDetails = (UserInfoUserDetails) authentication.getPrincipal();
-        //String token = jwtService.generateToken(userDetails.getUsername());
-        return ResponseEntity.ok(AuthResponse.of("", 1L,
+        String token = jwtService.generateToken(userDetails.getUsername());
+
+        return ResponseEntity.ok(AuthResponse.of(token, jwtService.getAccessExpireSeconds(),
                 UserInfoResponse.from(userDetails)));
     }
 
