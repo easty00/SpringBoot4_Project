@@ -211,7 +211,7 @@ class StudentServiceTest {
         @DisplayName("상세정보와 함께 등록하면 Student, StudentDetail 이 모두 저장된다")
         void createStudent_withDetail() {
             StudentDTO.Response response = studentService.createStudent(
-                    request("Diana", "EE002", ee.getId(), detail("010-4444-4444", "diana@test.com")));
+                    request("Diana", "EE002", ee.getId(), detail("010-4444-4444", "diana@test.com")), null);
 
             assertThat(response.getId()).isNotNull();
             assertThat(response.getDepartment().getCode()).isEqualTo("EE");
@@ -231,7 +231,7 @@ class StudentServiceTest {
             long detailCountBefore = studentDetailRepository.count();
 
             StudentDTO.Response response = studentService.createStudent(
-                    request("Edward", "EE003", ee.getId(), null));
+                    request("Edward", "EE003", ee.getId(), null), null);
 
             assertThat(response.getDetail()).isNull();
             flushAndClear();
@@ -243,7 +243,7 @@ class StudentServiceTest {
         @DisplayName("존재하지 않는 학과로 등록하면 404 BusinessException")
         void createStudent_departmentNotFound() {
             assertThatThrownBy(() -> studentService.createStudent(
-                    request("X", "X001", 9999L, null)))
+                    request("X", "X001", 9999L, null), null))
                     .isInstanceOf(BusinessException.class)
                     .hasMessage("Department not found with id: 9999")
                     .extracting("httpStatus").isEqualTo(HttpStatus.NOT_FOUND);
@@ -253,7 +253,7 @@ class StudentServiceTest {
         @DisplayName("학번이 중복되면 409 STUDENT_NUMBER_DUPLICATE")
         void createStudent_duplicateStudentNumber() {
             assertThatThrownBy(() -> studentService.createStudent(
-                    request("X", "CS001", cs.getId(), null)))
+                    request("X", "CS001", cs.getId(), null), null))
                     .isInstanceOf(BusinessException.class)
                     .hasMessage("Student already exists with student number: CS001")
                     .extracting("httpStatus").isEqualTo(HttpStatus.CONFLICT);
@@ -263,7 +263,7 @@ class StudentServiceTest {
         @DisplayName("이메일이 중복되면 409 EMAIL_DUPLICATE")
         void createStudent_duplicateEmail() {
             assertThatThrownBy(() -> studentService.createStudent(
-                    request("X", "CS009", cs.getId(), detail("010-9999-9999", "alice@test.com"))))
+                    request("X", "CS009", cs.getId(), detail("010-9999-9999", "alice@test.com")), null))
                     .isInstanceOf(BusinessException.class)
                     .hasMessage("Student detail already exists with email: alice@test.com");
         }
@@ -272,7 +272,7 @@ class StudentServiceTest {
         @DisplayName("전화번호가 중복되면 409 PHONE_NUMBER_DUPLICATE")
         void createStudent_duplicatePhone() {
             assertThatThrownBy(() -> studentService.createStudent(
-                    request("X", "CS009", cs.getId(), detail("010-1111-1111", "new@test.com"))))
+                    request("X", "CS009", cs.getId(), detail("010-1111-1111", "new@test.com")), null))
                     .isInstanceOf(BusinessException.class)
                     .hasMessage("Student detail already exists with phone number: 010-1111-1111");
         }

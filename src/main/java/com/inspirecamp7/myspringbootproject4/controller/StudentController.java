@@ -1,6 +1,7 @@
 package com.inspirecamp7.myspringbootproject4.controller;
 
 import com.inspirecamp7.myspringbootproject4.controller.dto.StudentDTO;
+import com.inspirecamp7.myspringbootproject4.security.annotation.CurrentUser;
 import com.inspirecamp7.myspringbootproject4.security.models.UserInfo;
 import com.inspirecamp7.myspringbootproject4.service.StudentService;
 import jakarta.validation.Valid;
@@ -57,7 +58,8 @@ public class StudentController {
     @PostMapping
     public ResponseEntity<StudentDTO.Response> createStudent(
             @Valid @RequestBody StudentDTO.Request request,
-            @AuthenticationPrincipal(expression = "userInfo") UserInfo currentUser) {
+//            @AuthenticationPrincipal(expression = "userInfo") UserInfo currentUser
+            @CurrentUser UserInfo currentUser) {
         StudentDTO.Response createdStudent = studentService.createStudent(request, currentUser);
         return new ResponseEntity<>(createdStudent, HttpStatus.CREATED);
     }
