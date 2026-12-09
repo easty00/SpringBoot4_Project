@@ -12,6 +12,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,6 +20,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/departments")
 @RequiredArgsConstructor
+@PreAuthorize("hasAnyAuthority('ROLE_USER','ROLE_ADMIN')")
 public class DepartmentController {
 
     private final DepartmentService departmentService;
@@ -60,6 +62,7 @@ public class DepartmentController {
 
     //(C) 학과만 페이징 + batch -> limit 이 붙고, 학생은 IN 쿼리 한 번
     @GetMapping("/demo/batch-paged")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public ResponseEntity<Page<DepartmentDTO.Response>> getDepartmentsBatchPaged(
             @PageableDefault(size = 2, sort = "id", direction = Sort.Direction.ASC) Pageable pageable) {
         return ResponseEntity.ok(departmentService.getAllDepartmentsBatchPaged(pageable));
@@ -79,6 +82,7 @@ public class DepartmentController {
 
     // 페이징 처리된 특정학과의 학생 목록 조회
     @GetMapping("/{id}/students/paged")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public ResponseEntity<Page<StudentDTO.Response>> getStudentsByDepartmentIdPaged(
             @PathVariable Long id,
             @PageableDefault(size = 10, sort = "id", direction = Sort.Direction.ASC) Pageable pageable) {
@@ -88,12 +92,14 @@ public class DepartmentController {
 
     // 페이징 처리 없는 특정학과의 학생 목록 조회
     @GetMapping("/{id}/students")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public ResponseEntity<List<StudentDTO.Response>> getStudentsByDepartmentId(@PathVariable Long id) {
         List<StudentDTO.Response> students = studentService.getStudentsByDepartmentId(id);
         return ResponseEntity.ok(students);
     }
 
     @PostMapping
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public ResponseEntity<DepartmentDTO.Response> createDepartment(@Valid @RequestBody
                                                                    DepartmentDTO.Request request) {
         DepartmentDTO.Response createdDepartment = departmentService.createDepartment(request);
@@ -101,6 +107,7 @@ public class DepartmentController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public ResponseEntity<DepartmentDTO.Response> updateDepartment(
             @PathVariable Long id,
             @Valid @RequestBody DepartmentDTO.Request request) {
@@ -109,6 +116,7 @@ public class DepartmentController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteDepartment(@PathVariable Long id) {
         departmentService.deleteDepartment(id);
         return ResponseEntity.noContent().build();
