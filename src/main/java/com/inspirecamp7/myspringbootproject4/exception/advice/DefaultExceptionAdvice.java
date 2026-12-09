@@ -1,6 +1,7 @@
 package com.inspirecamp7.myspringbootproject4.exception.advice;
 
 import com.inspirecamp7.myspringbootproject4.exception.BusinessException;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
@@ -9,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -108,4 +111,45 @@ public class DefaultExceptionAdvice {
         //Map<필드명,개별필드의 오류메시지>
         private Map<String, String> errors;
     }
+
+    //로그인 실패 ( 아이디/비밀번호 불일치 등 ) : 401
+    @ExceptionHandler(AuthenticationException.class)
+    protected ResponseEntity<ErrorObject> handleException(AuthenticationException e, HttpServletRequest request) {
+        ErrorObject errorObject = new ErrorObject();
+        errorObject.setStatusCode(HttpStatus.UNAUTHORIZED.value());
+        errorObject.setMessage(e.getMessage());
+
+        //[AUDIT] 인증 실패는 감사 대상 : 어떤 요청이 실패했는지 맥락을 함께 남긴다
+        log.warn("[AUDIT] 인증 실패(401) - {} {} from {} : {}",
+                request.getMethod(), request.getRequestURI(), clientIp(request), e.getMessage());
+
+        return new ResponseEntity<>(errorObject, HttpStatus.UNAUTHORIZED);
+    }
+
+    //권한 부족 ( @PreAuthorize 통과 실패 ) : 403
+    @ExceptionHandler(AccessDeniedException.class)
+    protected ResponseEntity<ErrorObject> handleException(AccessDeniedException e, HttpServletRequest request) {
+        ErrorObject errorObject = new ErrorObject();
+        errorObject.setStatusCode(HttpStatus.FORBIDDEN.value());
+        errorObject.setMessage(e.getMessage());
+
+        //[AUDIT] 접근 거부(403)는 권한 상승 시도의 신호일 수 있어 반드시 기록한다
+        log.warn("[AUDIT] 접근 거부(403) - {} {} from {} : {}",
+                request.getMethod(), request.getRequestURI(), clientIp(request), e.getMessage());
+
+        return new ResponseEntity<>(errorObject, HttpStatus.FORBIDDEN);
+    }
+
+    /**
+     * 클라이언트 IP 추출. 프록시 뒤라면 X-Forwarded-For 의 첫 IP 를 사용한다.
+     * ( 감사 로그에 출처를 남기기 위한 용도 )
+     */
+    private String clientIp(HttpServletRequest request) {
+        String forwarded = request.getHeader("X-Forwarded-For");
+        if (forwarded != null && !forwarded.isBlank()) {
+            return forwarded.split(",")[0].trim();
+        }
+        return request.getRemoteAddr();
+    }
+
 }
