@@ -1,10 +1,7 @@
 package com.inspirecamp7.myspringbootproject4.security.models;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.Arrays;
 
@@ -13,6 +10,7 @@ import java.util.Arrays;
 @NoArgsConstructor
 @Getter
 @Setter
+@Builder
 public class UserInfo {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
