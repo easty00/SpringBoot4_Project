@@ -1,6 +1,7 @@
 package com.inspirecamp7.myspringbootproject4.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.inspirecamp7.myspringbootproject4.security.models.UserInfo;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -34,4 +35,8 @@ public class Student {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "department_id")
     private Department department;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_info_id")
+    private UserInfo userInfo;
 }

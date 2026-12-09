@@ -9,6 +9,7 @@ import com.inspirecamp7.myspringbootproject4.exception.ErrorCode;
 import com.inspirecamp7.myspringbootproject4.repository.DepartmentRepository;
 import com.inspirecamp7.myspringbootproject4.repository.StudentDetailRepository;
 import com.inspirecamp7.myspringbootproject4.repository.StudentRepository;
+import com.inspirecamp7.myspringbootproject4.security.models.UserInfo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -84,7 +85,7 @@ public class StudentService {
     }
 
     @Transactional
-    public StudentDTO.Response createStudent(StudentDTO.Request request) {
+    public StudentDTO.Response createStudent(StudentDTO.Request request, UserInfo currentUser) {
         // Validate department exists
         Department department = departmentRepository.findById(request.getDepartmentId())
                 .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND,
@@ -114,6 +115,7 @@ public class StudentService {
                 .studentNumber(request.getStudentNumber())
                 //Student 와 Department 연관관계 저장
                 .department(department)
+                .userInfo(currentUser)
                 .build();
 
         // Create student detail if provided
