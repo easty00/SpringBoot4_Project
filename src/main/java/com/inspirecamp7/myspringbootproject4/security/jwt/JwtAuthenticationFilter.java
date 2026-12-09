@@ -19,11 +19,11 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 
 /**
- * Authorization 헤더의 JWT 를 확인해 SecurityContext 에 인증 정보를 넣는 필터.
+ * Authorization 헤더의 JWT 를 확인해 SecurityContext에 Authentication 객체를 넣는 필터.
  *
  * 토큰이 없거나 잘못된 경우에는 인증 정보를 넣지 않고 그대로 통과시킨다.
  * 그러면 뒤의 인가 단계가 401 / 403 을 응답한다.
- * ( 여기서 예외를 그대로 던지면 500 이 나가거나 로그인 페이지로 리다이렉트된다 )
+ * ( 여기서 예외를 그대로 던지면 500 이 나가거나 로그인 페이지로 리다이렉트 된다 )
  */
 @Component
 @RequiredArgsConstructor
@@ -38,6 +38,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
+        //Authorization 헤더에 "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdW"
         String authHeader = request.getHeader("Authorization");
 
         if (authHeader != null && authHeader.startsWith(BEARER_PREFIX)
@@ -54,7 +55,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             String username = jwtService.extractUsername(token);
             UserDetails userDetails = userDetailsService.loadUserByUsername(username);
 
-            // 토큰 검증에 설명할 경우
+            // 토큰 검증에 성공할경우
             if (jwtService.validateToken(token, userDetails)) {
                 UsernamePasswordAuthenticationToken authToken =
                         new UsernamePasswordAuthenticationToken(userDetails,
